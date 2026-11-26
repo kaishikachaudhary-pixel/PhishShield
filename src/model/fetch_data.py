@@ -1,6 +1,6 @@
 """Download the public datasets used to train and evaluate the PhishShield models.
 
-Owner: Govind. Every file lands in its own folder under data/raw/ (not in git)
+Owner: Kaishika. Every file lands in its own folder under data/raw/ (not in git)
 and is recorded in data/raw/SOURCES.json with its URL, size, SHA-256 and
 download date, so a run can be traced back to exact inputs. Downloads are data
 files only; nothing downloaded is executed.

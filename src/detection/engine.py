@@ -1,6 +1,6 @@
 """Detection engine: runs every detection layer over one message.
 
-Owner: Armaan. Called by src/pipeline/analyze.py, which turns the result into
+Owner: Armaan Khan. Called by src/pipeline/analyze.py, which turns the result into
 the API response. Each layer is isolated: if one raises, it is reported as
 "failed" in coverage and the others still run.
 

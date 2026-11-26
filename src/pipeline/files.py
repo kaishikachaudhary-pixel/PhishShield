@@ -1,6 +1,6 @@
 """Uploaded files -> an analyze() request: .eml emails, PDFs, plain text and screenshots.
 
-Owner: Ryan. Nothing here renders or runs file content:
+Owner: Shreya. Nothing here renders or runs file content:
   - HTML email bodies are reduced to text with the standard-library parser:
     <script>, <style>, <head> and hidden elements are dropped, and each
     <a href> becomes a {text, href} link so link-text mismatches can be checked.

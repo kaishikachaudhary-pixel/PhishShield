@@ -61,7 +61,7 @@ Reply-To isn't visible in Gmail's page, so it isn't sent; the server's reply-to 
 
 ## Test without installing
 
-Chrome extensions can't run in every browser (for example, the Claude app's built-in one), so the same scripts can run on test pages served by the PhishShield server:
+Chrome extensions can't run in every browser, so the same scripts can run on test pages served by the PhishShield server:
 
 ```bash
 python -m src.pipeline.demo --dev

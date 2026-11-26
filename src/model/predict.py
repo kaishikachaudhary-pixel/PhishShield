@@ -1,6 +1,6 @@
 """Lazy-loaded URL and text models for the detection engine.
 
-Owner: Govind. Same pattern as the old PrivacyLens NER loader: a model loads on
+Owner: Armaan Khan. Same pattern as the old PrivacyLens NER loader: a model loads on
 first use, and if its file is missing or fails to load, status() says why and
 the engine reports that layer as "unavailable" instead of guessing.
 

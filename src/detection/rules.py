@@ -1,6 +1,6 @@
 """Rules engine: hand-written phishing signals over message text and URLs.
 
-Owner: Armaan.
+Owner: Armaan Khan.
 
 Every finding says what kind of evidence it is (doc/API.md, "Evidence"):
   tier    confirmed  a verifiable technical fact (lookalike domain, link text != real link)

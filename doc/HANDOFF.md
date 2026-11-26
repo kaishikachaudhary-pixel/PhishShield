@@ -7,7 +7,7 @@ acceptance test themselves, then posts "baton taken" in the team chat.
 
 ## P1 Foundation → P2 Core detection
 
-**From:** Ryan · **To:** Armaan
+**From:** Shreya · **To:** Armaan
 
 ### What works
 - The project is cleaned and renamed to PhishShield, with fresh git history. PrivacyLens's PII model, canary test, KYC sample PDFs and old Flask server are removed.
@@ -47,10 +47,10 @@ Reuse `URL_RX`, `EMAIL_RX`, `PHONE_RX`, `OTP_RX` from `src/detection/main.py`.
 
 ### When you're done
 1. Set `READY = True` in `rules.py`. Coverage becomes `ran` for `rules` and `anomaly`, and `"stub"` becomes `false`.
-2. While `READY` is `True`, `url_model` / `text_model` stay `unavailable` until Govind's models go in, so confidence stays `low` unless a confirmed finding exists.
-3. Delete `src/pipeline/stub.py` and the stub branch in `src/pipeline/analyze.py` (or ask Ryan to).
+2. While `READY` is `True`, `url_model` / `text_model` stay `unavailable` until Kaishika's models go in, so confidence stays `low` unless a confirmed finding exists.
+3. Delete `src/pipeline/stub.py` and the stub branch in `src/pipeline/analyze.py` (or ask Shreya to).
 
-### Acceptance test for your handover to Govind (revised plan §10)
+### Acceptance test for your handover to Kaishika (revised plan §10)
 - `python -m pytest tests` passes, plus your new unit tests (legitimate and malicious examples, including hard negatives).
 - Every phishing demo sample has at least one finding with a correct reason.
 - Legitimate banking and OTP alerts (e.g. "… is your OTP. Do not share it with anyone.") are not rated phishing.
@@ -60,14 +60,14 @@ Reuse `URL_RX`, `EMAIL_RX`, `PHONE_RX`, `OTP_RX` from `src/detection/main.py`.
 
 ### Not done in P1 (side tasks, owners unchanged)
 - Armaan: rule list and brand list (official registered domains per brand).
-- Govind: dataset downloads and environment setup.
-- Atharva: 20 demo samples (`data/demo_samples.json`), extension skeleton, test Gmail inbox.
+- Kaishika: dataset downloads and environment setup.
+- Tushar and Falak: 20 demo samples (`data/demo_samples.json`), extension skeleton, test Gmail inbox.
 - Everyone: start collecting redacted legitimate banking or service messages for the false-positive test set.
 
 ### Known gaps / notes
 - `sanitize()` also redacts URLs. When the LLM explanation is added, pass registered domains from the findings separately (no paths or query strings).
 - `src/detection/ensemble.py` is old PrivacyLens code with hard-coded model paths. Nothing imports it. Delete it if it gets in the way.
-- The web pages are still PrivacyLens's PII demo, rebranded. The PhishShield result screen is Ryan's side task in P2. It must follow the client rules in API.md: highlights only from findings, text inserted as text, grey "limited checks" state.
+- The web pages are still PrivacyLens's PII demo, rebranded. The PhishShield result screen is Shreya's side task in P2. It must follow the client rules in API.md: highlights only from findings, text inserted as text, grey "limited checks" state.
 - `render.yaml` sets `PHISHSHIELD_MODE=hosted`. `requirements-demo.txt` still needs the model libraries before a hosted deploy (P5).
 - The old PrivacyLens git history is in `../PrivacyLens-git-backup`, outside this repo, because it contains 2.3 GB of model files.
 
@@ -75,7 +75,7 @@ Reuse `URL_RX`, `EMAIL_RX`, `PHONE_RX`, `OTP_RX` from `src/detection/main.py`.
 
 ## P2 Core detection → P3 Machine learning
 
-**From:** Armaan · **To:** Govind
+**From:** Armaan · **To:** Kaishika
 
 ### What works
 - The stub is gone: `rules.READY = True`, and responses say `"stub": false` with coverage `rules: ran`, `anomaly: ran`.
@@ -127,7 +127,7 @@ These are unit-test fixtures, **not an accuracy measurement**.
 - `fuse.py` already scores `ml` findings: 0 points below p = 0.5, up to `ML_MAX = 25` at p = 1. A confident model (p ≥ `ML_CONFIDENT = 0.8`) can lift a message to phishing only together with a heuristic from another family.
 - Calibrate on validation data (revised plan §5): `SAFE_BELOW`, `PHISHING_FROM`, `FAMILY_CAPS`, `ML_MAX`, `ML_CONFIDENT`, `HEURISTIC_ONLY_CAP`, `NO_ACTION_CAP`. Compare against the 35/30/35 baseline from P1 (git `85652ce`).
 
-### Acceptance test for your handover to Atharva (revised plan §10)
+### Acceptance test for your handover to Tushar (revised plan §10)
 - The eval script reproduces `eval.json` exactly (fixed seeds).
 - A script check shows no registered domain appears in both train and test.
 - Each model can be disabled in turn without a crash; coverage shows it as unavailable or failed.
@@ -146,7 +146,7 @@ These are unit-test fixtures, **not an accuracy measurement**.
 
 ## P3 Machine learning → P4 Browser extension
 
-**From:** Govind · **To:** Atharva
+**From:** Kaishika · **To:** Tushar
 
 ### What works
 - **Two calibrated models** are plugged into the detection engine (details and limits in [MODEL_CARD.md](MODEL_CARD.md)):
@@ -185,7 +185,7 @@ The full table, the comparison with the old 35/30/35 formula and the caveats are
 - Show `TEXT_MODEL` as a message-level reason (no highlight). Highlight everything else with `start_u16` / `end_u16`, or by matching `text` for `field: "link"` findings.
 - Grey "Low risk: limited checks" when `confidence` is `low`. Grey "Couldn't check this message" when the request fails. Never green in either case.
 
-### Acceptance test for your handover to Ryan (revised plan §10)
+### Acceptance test for your handover to Shreya (revised plan §10)
 - 20 Gmail samples are correct.
 - Stopping the server → grey banner.
 - HTML/script inside an email is shown as text.
@@ -202,7 +202,7 @@ The full table, the comparison with the old 35/30/35 formula and the caveats are
 
 ## P4 Browser extension → P5 Integration and deployment
 
-**From:** Atharva · **To:** Ryan
+**From:** Tushar · **To:** Shreya
 
 ### What works
 - **Chrome extension (Manifest V3)** in `extension/`; install steps in [extension/README.md](../extension/README.md).
@@ -238,7 +238,7 @@ The full table, the comparison with the old 35/30/35 formula and the caveats are
 | Popup | Paytm KYC scam → **phishing 100**, 5 reasons, phrases highlighted with emoji |
 
 ### Not verified
-- **The extension hasn't been loaded into real Chrome or run against real Gmail yet.** The Claude app's browser can't load extensions, so the checks above used the Gmail look-alike page, which copies Gmail's class names (`div.a3s`, `div.adn`, `span.gD[email]`, `h2.hP`). Before the demo, someone must:
+- **The extension hasn't been loaded into real Chrome or run against real Gmail yet.** The browser used for testing couldn't load extensions, so the checks above used the Gmail look-alike page, which copies Gmail's class names (`div.a3s`, `div.adn`, `span.gD[email]`, `h2.hP`). Before the demo, someone must:
   1. load it unpacked (`chrome://extensions` → Developer mode → Load unpacked → `extension/`);
   2. send the 20 demo samples to the test inbox;
   3. confirm each banner.
@@ -246,7 +246,7 @@ The full table, the comparison with the old 35/30/35 formula and the caveats are
   If Gmail's markup differs, fix the selectors in `SEL` at the top of `content/gmail.js`.
 - **Real Chrome-only paths:** the badge, options-page permission requests and the service worker's message passing only run inside real Chrome.
 
-### Acceptance test for your handover to Atharva (P5 → P6, revised plan §10)
+### Acceptance test for your handover to Falak (P5 → P6, revised plan §10)
 - **Fallback matrix passes:** rules-only, no URL model, no text model, Groq down, API down, unsupported file, malformed URL, empty / oversized input, HTML email.
 - Hosted disclosure visible; logs contain no message text.
 - Metrics shown in the UI match `data/eval.json`.
@@ -261,7 +261,7 @@ The full table, the comparison with the old 35/30/35 formula and the caveats are
 
 ## P5 Integration and deployment → P6 Demo and submission
 
-**From:** Ryan · **To:** Atharva
+**From:** Shreya · **To:** Falak
 
 ### What works (tag `v1.0`)
 - **Web app** at http://localhost:8000:
@@ -335,7 +335,7 @@ The full table, the comparison with the old 35/30/35 formula and the caveats are
 
 ## P6 Demo and submission: materials ready
 
-**From:** Atharva · **To:** the whole team
+**From:** Falak · **To:** the whole team
 
 - **Demo:**
   - [DEMO_SCRIPT.md](DEMO_SCRIPT.md): a 3-minute and a 5-minute run, a pre-flight checklist, recovery steps, and what not to say.

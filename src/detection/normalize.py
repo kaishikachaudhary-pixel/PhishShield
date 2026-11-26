@@ -1,6 +1,6 @@
 """Undo the tricks scammers use to slip past filters, before any check runs.
 
-Owner: Armaan. fold(text) returns two views of the message plus a map back to the original:
+Owner: Armaan Khan. fold(text) returns two views of the message plus a map back to the original:
   text   invisible characters removed, Unicode "styled" letters made plain (NFKC: 𝐒𝐁𝐈, ＳＢＩ -> SBI),
          and disguised links restored (hxxp:// -> http://, sbi-kyc[.]xyz -> sbi-kyc.xyz). Links are
          read from this view, so a look-alike letter inside a domain is still seen and still counts

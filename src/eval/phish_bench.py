@@ -1,6 +1,6 @@
 """PhishShield evaluation: every number shown to the judges comes from this script.
 
-Owner: Govind.
+Owner: Kaishika.
 
   python -m src.eval.phish_bench --tune    grid-search the scoring constants on VALIDATION,
                                            write data/calibration.json

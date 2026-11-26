@@ -1,6 +1,6 @@
 """Train the URL model: gradient-boosted trees on lexical URL features, calibrated on validation.
 
-Owner: Govind. Uses scikit-learn's HistGradientBoostingClassifier (same family
+Owner: Armaan Khan. Uses scikit-learn's HistGradientBoostingClassifier (same family
 as LightGBM, no extra dependency). Probabilities are calibrated with isotonic
 regression on the validation split; the test split is never touched here.
 

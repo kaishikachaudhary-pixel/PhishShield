@@ -1,6 +1,6 @@
 # PhishShield
 
-**Graviton 2026 · Team The Cupids · Problem 02 · Phishing and scam detection**
+**Graviton 2026 · Team PowerRangers · Problem 02 · Phishing and scam detection**
 
 PhishShield checks SMS messages, emails and links for phishing, and tells you
 **why**. It comes as a web app and a Chrome extension that warns you inside Gmail.
@@ -143,10 +143,11 @@ SMS / email / link / .eml / Gmail page
 
 | Member | Built | Relay phase led |
 |---|---|---|
-| Ryan | Foundation, server, web app, AI explanations, uploads, hosted mode | P1 Foundation, P5 Integration |
-| Armaan | Rules, domain and brand checks, sender checks, evidence-gated scoring | P2 Core detection |
-| Govind | Datasets, URL and text models, calibration, evaluation | P3 Machine learning |
-| Atharva | Chrome extension, demo, video, submission | P4 Extension, P6 Demo |
+| Armaan Khan (team leader) | Rules, domain and brand checks, sender checks, evidence-gated scoring, URL and text models | P2 Core detection |
+| Shreya Sharma | Foundation, server, web app, AI explanations, uploads, hosted mode | P1 Foundation, P5 Integration |
+| Kaishika Chaudhary | Datasets, calibration, evaluation | P3 Machine learning |
+| Tushar | Chrome extension | P4 Extension |
+| Falak | Demo, video, submission | P6 Demo |
 
 Built on our earlier PrivacyLens project (personal-data redaction), whose sanitizer and server skeleton are reused.
 The build ran as a relay; every handover is in [doc/HANDOFF.md](doc/HANDOFF.md).

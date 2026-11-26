@@ -1,11 +1,11 @@
 # Judge Q&A
 
 Short, honest answers. Numbers from `data/eval.json` and [MODEL_CARD.md](MODEL_CARD.md).
-Who answers: **A** Armaan (rules, scoring) · **G** Govind (models, evaluation) · **R** Ryan (app, privacy, deploy) · **At** Atharva (extension, demo).
+Who answers: **A** Armaan Khan (rules, scoring, models) · **K** Kaishika (data, evaluation) · **S** Shreya (app, privacy, deploy) · **T** Tushar (extension) · **F** Falak (demo).
 
 ## Accuracy
 
-**How accurate is it?** (G)
+**How accurate is it?** (K)
 On data it never trained on, flagging "suspicious or phishing":
 - **Emails:** F1 0.941 with 4.5% false alarms (n = 2,543).
 - **Links:** precision 0.98, recall 0.61, 0.8% false alarms.
@@ -16,17 +16,17 @@ On data it never trained on, flagging "suspicious or phishing":
 **Why is SMS recall only 0.62?** (A)
 We chose not to cry wolf. A message is only rated phishing with proven technical evidence, and wording alone tops out at "suspicious". Many dataset SMS are spam with no link or number to act on, and those stay safe by design. The old weighted formula catches more SMS (F1 0.92) but flags 198 of 3,630 ordinary messages; we flag 1. The trade-off is one setting (`SAFE_BELOW`), tuned on validation data.
 
-**Did you test on the training data?** (G)
+**Did you test on the training data?** (K)
 No.
 - **Splits:** data is split by registered domain for links and by near-duplicate groups for messages; a script checks that no domain or text appears in two splits.
 - **Tuning:** scoring was tuned on a separate validation split.
 - **Test set:** measured once, and two runs give byte-identical results.
 - **Fully held out:** OpenPhish, Tranco and UCI SMS were never used for training at all.
 
-**Where's the Indian data?** (G)
+**Where's the Indian data?** (K)
 That's our biggest limitation. Public phishing datasets are Western and old (Enron-era email, UK SMS). We added template-generated Indian SMS **to training only**, which fixed the text model rating real bank alerts as phishing. The 36 hand-written Indian test messages are synthetic and only show behaviour; they're not an accuracy claim. Next step: collect real, redacted messages.
 
-**What did you get wrong along the way?** (G)
+**What did you get wrong along the way?** (K)
 - **SMS/email labels:** we mislabelled short spam emails as SMS. We fixed it after seeing one test run, and disclosed it in the model card.
 - **Unfair comparison:** we had made the old formula look worse on links than it is, then corrected it.
 - **Synthetic overlap:** 4 hand-written tests matched training templates, so we removed them.
@@ -40,13 +40,13 @@ No. Keywords are the weakest evidence we use, and they're capped. The strong evi
 
 Plus two calibrated models.
 
-**What do the models do?** (G)
+**What do the models do?** (A)
 - **URL model:** gradient-boosted trees on 54 spelling features of the link (never visits it).
 - **Text model:** TF-IDF + logistic regression on the wording.
 
 Both are calibrated, about 4 MB together, and take milliseconds. A model alone can make a message "suspicious" but never "phishing".
 
-**Why not a big LLM to classify?** (R)
+**Why not a big LLM to classify?** (S)
 Speed, cost, privacy and explainability. Checks take tens of milliseconds on a laptop with no GPU. The local LLM only *explains*, from findings it can't change, and its answers are rejected if they add anything.
 
 **How do you stop false alarms on real bank messages?** (A)
@@ -57,13 +57,13 @@ Speed, cost, privacy and explainability. Checks take tens of milliseconds on a l
 
 ## Privacy and deployment
 
-**Does my data leave my computer?** (R)
+**Does my data leave my computer?** (S)
 In local mode, no: the server, both models and the AI explainer run on your machine, and nothing is stored or logged (we test that). The hosted demo is different: messages go to our server, and every page says so.
 
-**What does the extension send?** (At)
+**What does the extension send?** (T)
 Only to the server address you set, by default your own computer. Gmail emails go only when you open them. Link checking on other sites only runs automatically when the server is local, because it sends the page's outgoing links.
 
-**What happens if the AI model or a component is down?** (R)
+**What happens if the AI model or a component is down?** (S)
 It degrades visibly, never silently:
 - **AI model down:** a plain summary is used.
 - **A detection model missing:** that check shows as unavailable and confidence drops. We never show green on partial checks.
@@ -71,12 +71,12 @@ It degrades visibly, never silently:
 
 All of this is in 133 automated tests.
 
-**Can it run without internet?** (R)
+**Can it run without internet?** (S)
 Yes. Domain parsing uses a bundled Public Suffix List, the models are local files, and links are never fetched.
 
 ## Scope
 
-**What doesn't it do?** (R)
+**What doesn't it do?** (S)
 - English only.
 - No Hindi or Hinglish rules yet.
 - Doesn't open links or attachments, and doesn't check domain age or reputation lists. That's deliberate for safety, and these are optional next steps.

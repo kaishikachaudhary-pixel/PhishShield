@@ -1,6 +1,6 @@
 # PhishShield demo script
 
-**Presenter:** Atharva (lead) · **Driver at the keyboard:** Ryan · Armaan and Govind take judge questions on detection and models.
+**Presenter:** Falak (lead) · **Driver at the keyboard:** Shreya · Armaan Khan, Kaishika and Tushar take judge questions on detection, models and the extension.
 
 Every number below is from `data/eval.json` (`metrics_sha256 ca1d8651…`) and [MODEL_CARD.md](MODEL_CARD.md). Don't round them differently on stage.
 

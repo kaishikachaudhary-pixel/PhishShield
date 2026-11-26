@@ -1,7 +1,7 @@
 # PhishShield API contract · v1.1
 
-Agreed in Phase 1. The web app (Ryan), the extension (Atharva), the detection
-layer (Armaan) and the models (Govind) all build against this. Change it only
+Agreed in Phase 1. The web app (Shreya), the extension (Tushar), the detection
+layer (Armaan) and the models (Kaishika) all build against this. Change it only
 by telling the whole team and updating this file in the same commit.
 
 v1.1 adds evidence tiers, coverage, confidence, mode and JavaScript offsets.

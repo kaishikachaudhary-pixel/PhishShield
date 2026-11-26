@@ -22,7 +22,7 @@
 - Better corpus with more variations
 - Data augmentation
 - Better training hyperparameters
-- Use techniques from Anthropic/OpenAI docs
+- Use techniques from published LLM provider docs
 
 ### Phase 3: Ensemble & Iterate
 - Combine regex + model outputs

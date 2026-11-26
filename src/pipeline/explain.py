@@ -1,6 +1,6 @@
 """Plain-English explanations: an LLM on Groq grounded in the findings, or a template.
 
-Owner: Ryan. The model only ever sees:
+Owner: Shreya. The model only ever sees:
   - the verdict, score and confidence,
   - the reasons from findings that added points (written by the rules and models),
   - the registered domains those findings name,

@@ -1,6 +1,6 @@
 """Turn the raw datasets into clean, de-duplicated, leak-free splits.
 
-Owner: Govind. Reads data/raw/ (see fetch_data.py), writes data/processed/.
+Owner: Kaishika. Reads data/raw/ (see fetch_data.py), writes data/processed/.
 
   urls.jsonl.gz     url, label, source, registered, split (train / val / test)
   texts.jsonl.gz    text, label, source, kind, split

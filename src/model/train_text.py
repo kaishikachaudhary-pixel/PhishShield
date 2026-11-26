@@ -1,6 +1,6 @@
 """Train the text model: TF-IDF word n-grams + logistic regression, calibrated on validation.
 
-Owner: Govind. Text is normalised first (lower case, links -> "zurlz",
+Owner: Armaan Khan. Text is normalised first (lower case, links -> "zurlz",
 email addresses -> "zemailz", digits -> 0) so the model reads wording, not
 specific links or numbers, and so formatting differences between corpora
 (e.g. pre-tokenised Enron mail) matter less. The regularisation strength is

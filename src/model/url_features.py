@@ -1,6 +1,6 @@
 """Lexical features for the URL model. Computed from the URL text only: nothing is fetched.
 
-Owner: Govind. Used identically at training time (train_url.py) and at
+Owner: Armaan Khan. Used identically at training time (train_url.py) and at
 prediction time (predict.py). URLs are canonicalised first (scheme and leading
 www. removed), because the training corpora differ in how often they include them.
 """

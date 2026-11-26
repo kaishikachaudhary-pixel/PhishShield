@@ -1,6 +1,6 @@
 """Screenshots and photos -> text and QR codes, entirely on this computer.
 
-Owner: Ryan. Most Indian scams arrive as a WhatsApp or SMS screenshot, or as a QR code to
+Owner: Shreya. Most Indian scams arrive as a WhatsApp or SMS screenshot, or as a QR code to
 "scan to receive". This reads both:
   - QR codes with OpenCV's built-in detector (several tries: as is, grey, enlarged).
   - Text with RapidOCR (ONNX models bundled in the pip package, no network).

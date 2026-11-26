@@ -1,6 +1,6 @@
 """Email anomaly checks: mismatches between what a message claims and what it is.
 
-Owner: Armaan.
+Owner: Armaan Khan.
   - display name names a brand, sender domain isn't theirs (or is free mail)
   - sender domain imitates a brand
   - display name contains a different email address than the real sender

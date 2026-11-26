@@ -1,6 +1,6 @@
 """Evidence-gated scoring: findings -> 0-100 score, verdict, category, confidence.
 
-Owner: Armaan. Deterministic and explainable: every point of the score belongs
+Owner: Armaan Khan. Deterministic and explainable: every point of the score belongs
 to a finding ("contribution"), and every number below is a named constant.
 
   1. Points. Confirmed findings count in full. Heuristics count once per label

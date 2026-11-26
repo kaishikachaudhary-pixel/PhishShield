@@ -1,6 +1,6 @@
 """Brand registry: who is commonly impersonated, and which domains they really use.
 
-Owner: Armaan. Each brand lists:
+Owner: Armaan Khan. Each brand lists:
   aliases  how messages name it ("state bank of india", "hdfc bank")
   tokens   strings an impersonating domain would borrow ("sbi", "paypal")
   domains  registered domains the brand really sends from / links to

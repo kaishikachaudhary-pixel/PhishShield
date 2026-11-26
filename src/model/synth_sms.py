@@ -1,6 +1,6 @@
 """Template-generated Indian SMS (legitimate alerts and scams) for training only.
 
-Owner: Govind. The public SMS corpora are casual UK chat and spam, so the text
+Owner: Kaishika. The public SMS corpora are casual UK chat and spam, so the text
 model reads ordinary Indian bank alerts (amounts, masked accounts, OTPs) as
 spam. These templates add both classes in the same transactional style, so the
 model has to learn the wording that separates them (requests, threats, prizes)

@@ -1,6 +1,6 @@
 """UPI and QR-code checks: the ways Indian payment scams ask you to pay while promising to pay you.
 
-Owner: Ryan.
+Owner: Shreya.
   - A UPI QR code ("upi://pay?...") always takes money out of the account that scans it. A
     message that says scan it to *receive* a refund, prize or cashback is a scam, every time.
   - Approving a "collect request" or entering your UPI PIN never receives money either.
