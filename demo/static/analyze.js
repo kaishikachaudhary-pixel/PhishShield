@@ -187,15 +187,15 @@ function render(result, text) {
   const score = Math.max(0, Math.min(100, result.score));
 
   parts.push(h("header", { class: "rhead " + p.tone },
-    h("div", { class: "badge", role: "img", "aria-label": "Risk score " + result.score + " out of 100" },
-      h("b", { text: String(result.score) }), BADGE_WORDS[p.tone] || "Report"),
-    h("h2", null, h("span", { text: p.title.replace(/ · \d+\/100$/, "") + "." }), " " + p.subtitle),
+    h("div", { class: "gauge", role: "img", "aria-label": "Risk score " + result.score + " out of 100" },
+      h("div", { class: "dial" }, h("i", { class: "needle", style: "--a:" + (-90 + score * 1.8) + "deg" })),
+      h("b", { text: String(result.score) }), h("span", { class: "word", text: BADGE_WORDS[p.tone] || "Report" })),
+    h("h2", null, h("span", { text: p.title.replace(/ · \d+\/100$/, "") }), p.subtitle),
     h("div", { class: "meta", text: "Report · confidence " + result.confidence + " · checked in " + Math.round(result.latency_ms) + " ms " +
       (result.mode === "hosted" ? "on the PhishShield server" : "on this computer") }),
     h("div", { class: "checks" }, Object.entries(result.coverage).map(([k, v]) =>
       h("span", { class: "chip " + (v === "ran" ? "ok" : v === "failed" ? "bad" : "off"), title: v,
-                  text: (CHECK_NAMES[k] || k) + (v === "ran" ? "" : " · " + v) }))),
-    h("div", { class: "scale", "aria-hidden": "true" }, h("i", { style: "width:" + score + "%" }))));
+                  text: (CHECK_NAMES[k] || k) + (v === "ran" ? "" : " · " + v) })))));
 
   if (result.file) parts.push(h("p", { class: "muted small fileinfo", text: "File: " + result.file.name + " (" + result.file.type +
     (result.file.pages ? ", " + result.file.pages + " pages" : "") +
