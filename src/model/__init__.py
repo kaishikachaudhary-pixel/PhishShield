@@ -1,4 +1,4 @@
-"""PhishShield models: URL model and text model, plus data preparation.
+"""ScamSentry models: URL model and text model, plus data preparation.
 
   fetch_data.py   download public datasets into data/raw/
   prepare.py      clean, de-duplicate and group-split into data/processed/

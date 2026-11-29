@@ -1,4 +1,4 @@
-/* PhishShield page UI: the warning banner and in-page highlights.
+/* ScamSentry page UI: the warning banner and in-page highlights.
  *
  * Owner: Tushar. The banner lives in a closed Shadow DOM so the host page's CSS can't
  * restyle or read it, and every string from the API is inserted with textContent,
@@ -47,7 +47,7 @@
 
   /** A banner element plus update(result | {error} | null). */
   function banner() {
-    const host = document.createElement("phishshield-banner");
+    const host = document.createElement("scamsentry-banner");
     const shadow = host.attachShadow({ mode: "closed" });
     const style = document.createElement("style");
     style.textContent = STYLE;
@@ -60,7 +60,7 @@
       box.className = "ps " + p.tone;
       box.replaceChildren();
       const head = el("div", "head");
-      head.append(el("span", "dot"), el("span", "title", p.title), el("span", "brand", "PhishShield"));
+      head.append(el("span", "dot"), el("span", "title", p.title), el("span", "brand", "ScamSentry"));
       box.append(head, el("p", "sub", p.subtitle));
       if (!result || result.error) return;
 
@@ -103,7 +103,7 @@
     let count = 0;
     phrases.forEach((s) => {
       const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {
-        acceptNode: (n) => (n.parentElement && n.parentElement.closest("mark[data-phishshield], phishshield-banner, script, style")
+        acceptNode: (n) => (n.parentElement && n.parentElement.closest("mark[data-scamsentry], scamsentry-banner, script, style")
           ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
       });
       const hits = [];
@@ -116,8 +116,8 @@
         range.setStart(node, i);
         range.setEnd(node, i + s.text.length);
         const mark = document.createElement("mark");
-        mark.dataset.phishshield = "";
-        mark.title = "PhishShield: " + s.reasons.join(" · ");
+        mark.dataset.scamsentry = "";
+        mark.title = "ScamSentry: " + s.reasons.join(" · ");
         mark.setAttribute("style", MARK_STYLE);
         range.surroundContents(mark);
         count++;
@@ -130,15 +130,15 @@
   const RISKS = new WeakMap();  // link element -> {level, reasons}, for the stop page
 
   function markLink(a, risk) {
-    if (!risk || a.dataset.phishshieldLink) return false;
+    if (!risk || a.dataset.scamsentryLink) return false;
     RISKS.set(a, risk);
-    a.dataset.phishshieldLink = risk.level;
+    a.dataset.scamsentryLink = risk.level;
     const color = risk.level === "risky" ? "#b42318" : "#b54708";
     a.style.setProperty("outline", "2px solid " + color, "important");
     a.style.setProperty("outline-offset", "1px", "important");
     a.style.setProperty("border-radius", "2px", "important");
     const prior = a.getAttribute("title");
-    a.title = (risk.level === "risky" ? "PhishShield: risky link. " : "PhishShield: be careful. ") +
+    a.title = (risk.level === "risky" ? "ScamSentry: risky link. " : "ScamSentry: be careful. ") +
       risk.reasons.join(" · ") + (prior ? "\n\n" + prior : "");
     return true;
   }
@@ -178,7 +178,7 @@
   function stopPage(href, risk) {
     return new Promise((resolve) => {
       stopOpen = true;
-      const host = document.createElement("phishshield-stop");
+      const host = document.createElement("scamsentry-stop");
       const shadow = host.attachShadow({ mode: "closed" });
       const style = document.createElement("style");
       style.textContent = STOP_STYLE;
@@ -199,8 +199,8 @@
       const go = el("button", "go", "Open anyway");
       const row = el("div", "row");
       row.append(back, go);
-      card.append(el("div", "brand", "PhishShield"), title,
-        el("div", null, "PhishShield checked this link before opening it. Here's why it was stopped:"), ul, dest, row,
+      card.append(el("div", "brand", "ScamSentry"), title,
+        el("div", null, "ScamSentry checked this link before opening it. Here's why it was stopped:"), ul, dest, row,
         el("div", "note", "Never enter passwords, OTPs, card details or your UPI PIN on a page you reached this way."));
       veil.append(card);
       shadow.append(style, veil);
@@ -238,7 +238,7 @@
     const handler = async (e) => {
       if (stopOpen || e.defaultPrevented || (e.type === "auxclick" && e.button !== 1) || (e.type === "click" && e.button !== 0)) return;
       const a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
-      if (!a || !webLink(a) || a.dataset.phishshieldAllowed) return;
+      if (!a || !webLink(a) || a.dataset.scamsentryAllowed) return;
       let risk = RISKS.get(a);
       if (!risk && !checkUnknown) return;
       const newTab = e.type === "auxclick" || e.ctrlKey || e.metaKey || e.shiftKey || a.target === "_blank";
@@ -250,8 +250,8 @@
       }
       const open = risk ? await stopPage(a.href, risk) : true;
       if (!open) return;
-      a.dataset.phishshieldAllowed = "1";  // the user decided; don't ask again for this link on this page
-      if (root.__phishshieldTestPage) return;  // extension/dev test pages never follow their sample links
+      a.dataset.scamsentryAllowed = "1";  // the user decided; don't ask again for this link on this page
+      if (root.__scamsentryTestPage) return;  // extension/dev test pages never follow their sample links
       await PS.send({ type: "allow", url: a.href });  // so the address-bar check doesn't stop it a second time
       if (newTab) window.open(a.href, "_blank", "noopener");
       else location.assign(a.href);

@@ -1,4 +1,4 @@
-# PhishShield model card
+# ScamSentry model card
 
 Two small models support the rule-based detection engine. Neither decides a
 verdict on its own: their scores enter the evidence-gated scoring

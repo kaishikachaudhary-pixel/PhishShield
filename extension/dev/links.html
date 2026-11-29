@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PhishShield · link test page</title>
+<title>ScamSentry · link test page</title>
 <link rel="stylesheet" href="dev.css">
 </head>
 <body>
@@ -25,7 +25,7 @@
   </article>
   <script>
     // Test page: never follow the sample links (the stop page still shows for risky ones).
-    window.__phishshieldTestPage = true;
+    window.__scamsentryTestPage = true;
     document.addEventListener("click", (e) => { if (e.target.closest("a")) e.preventDefault(); });
   </script>
   <script src="../shared/verdict.js"></script>

@@ -21,7 +21,7 @@ logger = logging.getLogger(__name__)
 
 MODELS = Path(__file__).resolve().parents[2] / "models"
 MODEL_DIR = MODELS / "pii_classifier"
-# Optional PrivacyLens PII model (not shipped with PhishShield); patterns are used without it.
+# Optional PrivacyLens PII model (not shipped with ScamSentry); patterns are used without it.
 BASE_DIR = MODELS / "google-bert_bert-base-uncased"
 MIN_SCORE = 0.6
 

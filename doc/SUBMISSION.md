@@ -1,7 +1,7 @@
 # Submission checklist
 
-**Problem 02:** PhishShield AI, Phishing and Scam Detection.
-**Repository:** https://github.com/armaankhan2905/PhishShield (code freeze: tag `v1.0`).
+**Problem 02:** ScamSentry AI, Phishing and Scam Detection.
+**Repository:** https://github.com/armaankhan2905/ScamSentry (code freeze: tag `v1.0`).
 
 ## What the problem statement asks, and where it is
 

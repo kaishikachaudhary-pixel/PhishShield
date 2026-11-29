@@ -1,5 +1,5 @@
 /* "Get the extension" page. The extension marks the app's pages with
-   <html data-phishshield-extension="<version>"> (extension/content/app-bridge.js),
+   <html data-scamsentry-extension="<version>"> (extension/content/app-bridge.js),
    which is how this page knows it's installed. */
 "use strict";
 
@@ -24,25 +24,25 @@ function browserName() {
 }
 
 function render() {
-  const installed = document.documentElement.dataset.phishshieldExtension;
+  const installed = document.documentElement.dataset.scamsentryExtension;
   const box = $("installStatus");
   const browser = browserName();
   const parts = [];
   if (installed && INFO && newer(INFO.version, installed)) {
     parts.push(h("h2", { text: "Update available" }),
       h("p", { text: "You have version " + installed + "; this server has " + INFO.version + ". Download it again, replace the old " +
-        "folder's contents, then click the reload icon on PhishShield in the extensions page." }));
+        "folder's contents, then click the reload icon on ScamSentry in the extensions page." }));
     box.className = "card install warn";
   } else if (installed) {
-    parts.push(h("h2", { text: "PhishShield extension is installed" }),
-      h("p", { text: "Version " + installed + ". Open Gmail and open any email: a PhishShield banner appears above it. " +
+    parts.push(h("h2", { text: "ScamSentry extension is installed" }),
+      h("p", { text: "Version " + installed + ". Open Gmail and open any email: a ScamSentry banner appears above it. " +
         "Tabs that were already open need a refresh." }),
       h("div", { class: "row" }, h("a", { class: "btn", href: "https://mail.google.com", target: "_blank", rel: "noopener", text: "Open Gmail" })));
     box.className = "card install ok";
     $("steps").hidden = true;
   } else if (browser === "firefox" || browser === "other") {
     parts.push(h("h2", { text: "Use Chrome or Edge" }),
-      h("p", { text: "The PhishShield extension runs in Google Chrome and Microsoft Edge. Open this page in one of them to install it." }));
+      h("p", { text: "The ScamSentry extension runs in Google Chrome and Microsoft Edge. Open this page in one of them to install it." }));
     box.className = "card install warn";
   } else if (INFO && INFO.store_url) {
     parts.push(h("h2", { text: "Not installed yet" }),
@@ -69,15 +69,15 @@ document.addEventListener("DOMContentLoaded", async () => {
   try {
     INFO = await (await fetch("/api/extension")).json();
     $("downloadBtn").href = INFO.download;
-    $("zipName").textContent = "phishshield-extension-" + INFO.version + ".zip";
+    $("zipName").textContent = "scamsentry-extension-" + INFO.version + ".zip";
     $("versionNote").textContent = "Version " + INFO.version;
   } catch (e) { /* the download link still works */ }
   render();
-  window.addEventListener("phishshield-extension", render);
+  window.addEventListener("scamsentry-extension", render);
   // The extension may load after this page; keep checking for a while so the page updates without a refresh.
   let tries = 0;
   const timer = setInterval(() => {
     tries++;
-    if (document.documentElement.dataset.phishshieldExtension || tries > 300) { clearInterval(timer); render(); }
+    if (document.documentElement.dataset.scamsentryExtension || tries > 300) { clearInterval(timer); render(); }
   }, 2000);
 });

@@ -9,9 +9,9 @@ It is told to restate those reasons, not to add new ones, and its answer is
 checked: an answer that names a domain not in the findings, contradicts the
 verdict, is empty or too long, is thrown away and the template is used instead.
 
-Disabled (template only) when GROQ_API_KEY isn't set, PHISHSHIELD_LLM=0, or
+Disabled (template only) when GROQ_API_KEY isn't set, SCAMSENTRY_LLM=0, or
 Groq isn't reachable. Config: GROQ_API_KEY (free at https://console.groq.com/keys),
-PHISHSHIELD_LLM_MODEL (default openai/gpt-oss-120b), GROQ_URL.
+SCAMSENTRY_LLM_MODEL (default openai/gpt-oss-120b), GROQ_URL.
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ from src.detection import domains as D
 logger = logging.getLogger(__name__)
 
 GROQ_URL = os.environ.get("GROQ_URL", "https://api.groq.com/openai/v1")
-LLM_MODEL = os.environ.get("PHISHSHIELD_LLM_MODEL", "openai/gpt-oss-120b")
+LLM_MODEL = os.environ.get("SCAMSENTRY_LLM_MODEL", "openai/gpt-oss-120b")
 TIMEOUT_S = 20
 MAX_CHARS = 700
 STATUS_TTL_S = 300
@@ -67,8 +67,8 @@ def _headers() -> dict:
 
 def status() -> dict:
     """Whether the LLM can be used. Cached so a missing key or outage doesn't slow every call."""
-    if os.environ.get("PHISHSHIELD_LLM", "1") == "0":
-        return {"available": False, "detail": "disabled (PHISHSHIELD_LLM=0)"}
+    if os.environ.get("SCAMSENTRY_LLM", "1") == "0":
+        return {"available": False, "detail": "disabled (SCAMSENTRY_LLM=0)"}
     if not os.environ.get("GROQ_API_KEY", "").strip():
         return {"available": False, "detail": "GROQ_API_KEY isn't set"}
     now = time.monotonic()
@@ -82,7 +82,7 @@ def status() -> dict:
             r.raise_for_status()
             names = [m.get("id") for m in r.json().get("data", [])]
             value = ({"available": True, "model": LLM_MODEL, "detail": "Groq"} if LLM_MODEL in names
-                     else {"available": False, "detail": f"Groq doesn't offer {LLM_MODEL} (set PHISHSHIELD_LLM_MODEL)"})
+                     else {"available": False, "detail": f"Groq doesn't offer {LLM_MODEL} (set SCAMSENTRY_LLM_MODEL)"})
     except Exception:  # noqa: BLE001
         value = {"available": False, "detail": "Groq isn't reachable"}
     _status_cache.update(at=now, value=value)

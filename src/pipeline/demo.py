@@ -1,4 +1,4 @@
-"""PhishShield server: the web app pages and the analysis API.
+"""ScamSentry server: the web app pages and the analysis API.
 
 Endpoints:
   GET  /                      analyse page (demo/index.html)
@@ -14,9 +14,9 @@ Endpoints:
   GET  /api/health            {"ok", "mode", "models", "explainer"}
   GET  /extension             install page for the Chrome extension (demo/extension.html)
   GET  /api/extension         {"version", "download", "store_url"}
-  GET  /download/phishshield-extension.zip   the extension, ready for "Load unpacked"
+  GET  /download/scamsentry-extension.zip   the extension, ready for "Load unpacked"
 
-Modes (PHISHSHIELD_MODE): "local" (default, the server runs on the user's machine) or
+Modes (SCAMSENTRY_MODE): "local" (default, the server runs on the user's machine) or
 "hosted" (messages arrive over the network: the UI says so).
 AI explanations need GROQ_API_KEY (environment or a .env file in the repo root); without it, the template.
 Nothing in this server stores or logs message text.
@@ -60,7 +60,7 @@ PAGES = {"results": "results.html", "how-it-works": "how.html", "extension": "ex
 OLD_PAGES = {"evaluation": "/results", "training": "/results", "pipeline": "/how-it-works", "ask": "/"}
 MAX_CHARS = 20_000
 
-app = FastAPI(title="PhishShield", docs_url=None, redoc_url=None)
+app = FastAPI(title="ScamSentry", docs_url=None, redoc_url=None)
 
 
 @app.middleware("http")
@@ -97,9 +97,9 @@ class AnalyzeRequest(BaseModel):
 
 
 def _extension_origins() -> str:
-    """CORS for the extension's background worker. PHISHSHIELD_EXTENSION_IDS (comma-separated)
+    """CORS for the extension's background worker. SCAMSENTRY_EXTENSION_IDS (comma-separated)
     locks it to published extension IDs; otherwise any extension ID is allowed (local development)."""
-    ids = [i.strip() for i in os.environ.get("PHISHSHIELD_EXTENSION_IDS", "").split(",") if re.fullmatch(r"[a-p]{32}", i.strip())]
+    ids = [i.strip() for i in os.environ.get("SCAMSENTRY_EXTENSION_IDS", "").split(",") if re.fullmatch(r"[a-p]{32}", i.strip())]
     return r"^chrome-extension://(?:" + "|".join(ids) + r")$" if ids else r"^chrome-extension://[a-p]{32}$"
 
 
@@ -215,14 +215,14 @@ def _extension_version() -> str:
 
 @app.get("/api/extension")
 def api_extension() -> dict:
-    """What the install page needs. PHISHSHIELD_EXTENSION_STORE_URL, once the extension is on the
+    """What the install page needs. SCAMSENTRY_EXTENSION_STORE_URL, once the extension is on the
     Chrome Web Store, turns the page's download button into a one-click "Add to Chrome"."""
-    store = os.environ.get("PHISHSHIELD_EXTENSION_STORE_URL", "").strip()
-    return {"version": _extension_version(), "download": "/download/phishshield-extension.zip",
+    store = os.environ.get("SCAMSENTRY_EXTENSION_STORE_URL", "").strip()
+    return {"version": _extension_version(), "download": "/download/scamsentry-extension.zip",
             "store_url": store if store.startswith("https://chromewebstore.google.com/") else None}
 
 
-@app.get("/download/phishshield-extension.zip")
+@app.get("/download/scamsentry-extension.zip")
 def download_extension() -> Response:
     """The extension folder as a zip with one top-level folder, ready for chrome://extensions > Load unpacked."""
     buf = io.BytesIO()
@@ -230,8 +230,8 @@ def download_extension() -> Response:
         for path in sorted(EXTENSION.rglob("*")):
             rel = path.relative_to(EXTENSION)
             if path.is_file() and rel.parts[0] not in EXTENSION_SKIP:
-                z.write(path, "phishshield-extension/" + rel.as_posix())
-    name = f"phishshield-extension-{_extension_version()}.zip"
+                z.write(path, "scamsentry-extension/" + rel.as_posix())
+    name = f"scamsentry-extension-{_extension_version()}.zip"
     return Response(buf.getvalue(), media_type="application/zip",
                     headers={"Content-Disposition": f'attachment; filename="{name}"'})
 
@@ -256,7 +256,7 @@ def main() -> None:
         # Extension test pages (extension/dev/*.html) run the real content scripts against this API.
         app.mount("/dev/extension", StaticFiles(directory=ROOT / "extension"), name="extension-dev")
         logger.info("dev: Gmail test page at http://localhost:%d/dev/extension/dev/gmail.html", port)
-    logger.info("PhishShield (%s mode) on http://localhost:%d", mode(), port)
+    logger.info("ScamSentry (%s mode) on http://localhost:%d", mode(), port)
     uvicorn.run(app, host=host, port=port, log_level="warning")
 
 

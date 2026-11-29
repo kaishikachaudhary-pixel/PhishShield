@@ -25,7 +25,7 @@
       document.body.classList.add("caution");
       $("card").classList.add("caution");
       $("title").textContent = "Be careful with this site.";
-      document.title = "PhishShield: be careful with this site";
+      document.title = "ScamSentry: be careful with this site";
     }
     (risk.reasons || []).forEach((r) => { const li = document.createElement("li"); li.textContent = r; $("reasons").append(li); });
     $("url").textContent = url;

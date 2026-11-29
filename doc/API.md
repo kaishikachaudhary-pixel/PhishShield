@@ -1,4 +1,4 @@
-# PhishShield API contract · v1.1
+# ScamSentry API contract · v1.1
 
 Agreed in Phase 1. The web app (Shreya), the extension (Tushar), the detection
 layer (Armaan) and the models (Kaishika) all build against this. Change it only
@@ -117,7 +117,7 @@ Base URL: `http://localhost:8000` locally (`python -m src.pipeline.demo`).
 | `sanitized` | A *copy* of `text` with personal data replaced by `[REDACTED:TYPE]`. `null` if sanitization failed |
 | `partial` | `true` when a layer failed or sanitization failed |
 | `stub` | `true` while the rules engine isn't ready. Reasons then start with `[stub]`; never show them in the final demo |
-| `mode` | `local` (server on the user's machine) or `hosted` (message was sent to a remote server; the UI must say so). Set by `PHISHSHIELD_MODE` |
+| `mode` | `local` (server on the user's machine) or `hosted` (message was sent to a remote server; the UI must say so). Set by `SCAMSENTRY_MODE` |
 | `latency_ms` | Server-side time for this request |
 
 ### Evidence: finding fields
@@ -155,7 +155,7 @@ Base URL: `http://localhost:8000` locally (`python -m src.pipeline.demo`).
 2. Insert all response strings as text (`textContent`), never as HTML.
 3. Show `confidence: low` with a low score as **"Low risk: limited checks"** in grey, not green "Safe".
 4. If the request fails or times out, show **"Couldn't check this message"**. Never default to safe.
-5. When `mode` is `hosted`, show that the message was sent to the PhishShield server.
+5. When `mode` is `hosted`, show that the message was sent to the ScamSentry server.
 
 ## Calling it from the extension
 
@@ -164,7 +164,7 @@ script: content scripts on `mail.google.com` are subject to Gmail's origin and
 will be blocked by CORS. `extension/manifest.json` has `host_permissions` for
 `http://localhost:8000/*` only; another server needs the user's permission
 (the options page asks). The server allows `chrome-extension://<id>` origins;
-set `PHISHSHIELD_EXTENSION_IDS=<id>[,<id>]` to allow only your published extension.
+set `SCAMSENTRY_EXTENSION_IDS=<id>[,<id>]` to allow only your published extension.
 
 ## `POST /api/analyze/file`
 
@@ -212,11 +212,11 @@ stays fast for the extension.
 | Endpoint | Use |
 |---|---|
 | `GET /api/health` | `{"ok": true, "mode": "local"\|"hosted", "models": {"url": state, "text": state}, "explainer": {"available", "model"?, "detail"}}`. Model states: `unloaded` (not loaded yet), `loaded`, `missing`, `disabled`, `error` |
-| `GET /api/extension` | `{"version", "download", "store_url"}` for the **Get the extension** page. `store_url` is set from `PHISHSHIELD_EXTENSION_STORE_URL` (Chrome Web Store links only) |
-| `GET /download/phishshield-extension.zip` | The extension as a zip with one `phishshield-extension/` folder, ready for *Load unpacked* (test pages excluded) |
+| `GET /api/extension` | `{"version", "download", "store_url"}` for the **Get the extension** page. `store_url` is set from `SCAMSENTRY_EXTENSION_STORE_URL` (Chrome Web Store links only) |
+| `GET /download/scamsentry-extension.zip` | The extension as a zip with one `scamsentry-extension/` folder, ready for *Load unpacked* (test pages excluded) |
 | `GET /api/eval` | `data/eval.json` plus the scoring calibration and model metadata, for the Results page |
 | `POST /api/sanitize` | Redact personal data from text (PrivacyLens) |
 
-Removed in Phase 5 (PrivacyLens features outside PhishShield's scope):
+Removed in Phase 5 (PrivacyLens features outside ScamSentry's scope):
 `/api/document`, `/api/rag*`, `/api/pipeline`, and the `/ask` and `/training` pages
 (old page URLs redirect to the new pages).

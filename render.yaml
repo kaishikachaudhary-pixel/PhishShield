@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: phishshield
+    name: scamsentry
     runtime: python
     plan: free
     buildCommand: pip install -r requirements-demo.txt
@@ -8,7 +8,7 @@ services:
     envVars:
       - key: HOST
         value: 0.0.0.0
-      - key: PHISHSHIELD_MODE
+      - key: SCAMSENTRY_MODE
         value: hosted
       - key: GROQ_API_KEY
         sync: false  # set in the Render dashboard; without it, explanations use the template

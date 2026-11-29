@@ -45,7 +45,7 @@ SEED = 2026
 URL_SAMPLE = 160_000          # balanced sample of the 835k URL corpus, for CPU training time
 TRANCO_TOP = 5_000            # ranks 1..5000: held-out evaluation slice
 TRANCO_TRAIN = 30_000         # next ranks: benign bare-domain training examples
-SPLIT_SALT = "phishshield-v1"
+SPLIT_SALT = "scamsentry-v1"
 
 
 def split_of(key: str) -> str:

@@ -1,4 +1,4 @@
-# PhishShield .gitignore
+# ScamSentry .gitignore
 
 # Virtual environments
 .venv/
@@ -28,7 +28,7 @@ pip-wheel-metadata/
 .installed.cfg
 *.egg
 
-# ML models: the small PhishShield models (~4 MB) are committed so the app runs without training;
+# ML models: the small ScamSentry models (~4 MB) are committed so the app runs without training;
 # anything else in models/ (e.g. old PrivacyLens BERT weights) stays local.
 models/*
 !models/.gitkeep

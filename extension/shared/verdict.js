@@ -1,4 +1,4 @@
-/* PhishShield shared logic: turns an /api/analyze response into what the UI shows.
+/* ScamSentry shared logic: turns an /api/analyze response into what the UI shows.
  *
  * Owner: Tushar. Loaded as a classic script by the content scripts and the popup
  * (defines globalThis.PS), and require()-able from Node for tests.
@@ -19,11 +19,11 @@
 
   /** Headline for a result: tone drives colour, title/subtitle are shown as text. */
   function presentation(result) {
-    if (!result) return { tone: "loading", title: "Checking…", subtitle: "PhishShield is analysing this message." };
+    if (!result) return { tone: "loading", title: "Checking…", subtitle: "ScamSentry is analysing this message." };
     if (result.error) {
       return { tone: "error", title: "Couldn't check this message",
                subtitle: result.error === "offline"
-                 ? "The PhishShield server isn't reachable. Start it with: python -m src.pipeline.demo"
+                 ? "The ScamSentry server isn't reachable. Start it with: python -m src.pipeline.demo"
                  : "The check failed (" + result.error + "). Treat the message with normal caution." };
     }
     const score = typeof result.score === "number" ? " · " + result.score + "/100" : "";
@@ -111,14 +111,14 @@
 
   function hostedNote(result) {
     return result && result.mode === "hosted"
-      ? "This message was sent to the PhishShield server for analysis. It isn't stored." : "";
+      ? "This message was sent to the ScamSentry server for analysis. It isn't stored." : "";
   }
 
   const PS = { DEFAULTS: DEFAULTS, isLocalApi: isLocalApi, presentation: presentation, reasons: reasons,
                bodySpans: bodySpans, segments: segments, linkRisks: linkRisks, hostedNote: hostedNote };
 
   /* Messaging and settings: the real extension uses chrome.* APIs. When the same scripts are
-     opened from the PhishShield dev server (python -m src.pipeline.demo --dev), there is no
+     opened from the ScamSentry dev server (python -m src.pipeline.demo --dev), there is no
      extension context, so they call the API on the same origin and use the defaults. */
   const hasExt = typeof chrome !== "undefined" && chrome.runtime && chrome.runtime.id;
 
@@ -137,7 +137,7 @@
         });
       });
     }
-    // Dev pages only (same-origin PhishShield server).
+    // Dev pages only (same-origin ScamSentry server).
     if (msg.type === "health") {
       return fetch("/api/health").then(function (r) { return r.json(); })
         .then(function (data) { return { ok: true, data: data }; }, function () { return { ok: false, error: "offline" }; });

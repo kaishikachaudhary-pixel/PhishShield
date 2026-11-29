@@ -55,10 +55,10 @@ test("link risks: confirmed or URL-model findings are risky; weak heuristics alo
 });
 
 test("hosted mode is disclosed; local API detection", () => {
-  assert.match(PS.hostedNote({ mode: "hosted" }), /sent to the PhishShield server/);
+  assert.match(PS.hostedNote({ mode: "hosted" }), /sent to the ScamSentry server/);
   assert.equal(PS.hostedNote({ mode: "local" }), "");
   assert.equal(PS.isLocalApi("http://localhost:8000"), true);
   assert.equal(PS.isLocalApi("http://127.0.0.1:8000"), true);
-  assert.equal(PS.isLocalApi("https://phishshield.onrender.com"), false);
+  assert.equal(PS.isLocalApi("https://scamsentry.onrender.com"), false);
   assert.equal(PS.isLocalApi("not a url"), false);
 });

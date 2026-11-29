@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PhishShield · Concept 4 · Phone Guard</title>
+<title>ScamSentry · Concept 4 · Phone Guard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap">
 <style>
 /* Concept 4, Phone Guard: the message is shown where people actually meet it, in a phone's
-   SMS thread. PhishShield answers like a guardian that slides up over the conversation,
+   SMS thread. ScamSentry answers like a guardian that slides up over the conversation,
    with the evidence as swipeable cards beside it. Warm, friendly, aimed at everyday users. */
 :root {
   --bg: #f3efe9; --bg2: #e7f0ff; --card: #ffffff; --ink: #1d2433; --muted: #5d6779; --line: #e3e6ec;
@@ -75,7 +75,7 @@ body[data-state="safe"] .only-phish { display: none; } body[data-state="phishing
 </head>
 <body data-state="phishing">
 <div class="wrap">
-  <header><div class="brand"><i>P</i>PhishShield</div><nav><a class="on">Check a message</a><a>How safe is it?</a><a>How it works</a><a>Get the extension</a></nav></header>
+  <header><div class="brand"><i>P</i>ScamSentry</div><nav><a class="on">Check a message</a><a>How safe is it?</a><a>How it works</a><a>Get the extension</a></nav></header>
   <div class="stage">
     <div class="phone" aria-label="Phone preview of the message">
       <div class="screen"><div class="notch"></div>
@@ -89,7 +89,7 @@ body[data-state="safe"] .only-phish { display: none; } body[data-state="phishing
         <div class="sheet"><div class="grab"></div>
           <div class="t"><div class="ring"><span class="only-phish">100</span><span class="only-safe">0</span></div>
             <div><h2 class="only-phish">This is a scam</h2><h2 class="only-safe">Looks genuine</h2>
-              <span class="time">PhishShield · checked on this computer in 23 ms</span></div></div>
+              <span class="time">ScamSentry · checked on this computer in 23 ms</span></div></div>
           <p class="only-phish">It pretends to be SBI, but the link goes to sbi-kyc.xyz. SBI will never ask you to verify KYC through a link.</p>
           <p class="only-safe">A normal OTP alert. It warns you not to share the code and asks for nothing.</p>
           <div class="acts only-phish"><button class="a">Don't open link</button><button class="b">See why</button></div>
@@ -98,7 +98,7 @@ body[data-state="safe"] .only-phish { display: none; } body[data-state="phishing
       </div>
     </div>
     <div class="side">
-      <h1>Got a strange message?<br>Ask PhishShield.</h1>
+      <h1>Got a strange message?<br>Ask ScamSentry.</h1>
       <p class="lede">Paste any SMS, email or link. You'll see in seconds whether it's a scam, and exactly what gave it away.</p>
       <div class="paste"><input value="URGENT: Dear customer, your SBI KYC is pending…" aria-label="Message"><button>Check</button></div>
       <div class="cards only-phish">

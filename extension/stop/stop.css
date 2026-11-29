@@ -1,4 +1,4 @@
-/* PhishShield stop page, opened by background.js in place of a risky site. */
+/* ScamSentry stop page, opened by background.js in place of a risky site. */
 :root { --accent: #b42318; --ink: #7a1a12; --soft: #fdecea; color-scheme: light dark; }
 .caution { --accent: #b54708; --ink: #7a3306; --soft: #fff6e0; }
 * { box-sizing: border-box; }

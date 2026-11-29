@@ -1,4 +1,4 @@
-/* PhishShield on ordinary web pages: outlines risky links and explains them on hover.
+/* ScamSentry on ordinary web pages: outlines risky links and explains them on hover.
  *
  * Owner: Tushar. Only links to other sites are checked (a page's own links are the
  * site's business), at most MAX_LINKS per page. Sending a page's links anywhere is a
@@ -15,7 +15,7 @@
   function candidates() {
     const out = [];
     document.querySelectorAll("a[href]").forEach((a) => {
-      if (out.length >= MAX_LINKS || a.dataset.phishshieldLink) return;
+      if (out.length >= MAX_LINKS || a.dataset.scamsentryLink) return;
       let u;
       try { u = new URL(a.href); } catch (e) { return; }
       if (!/^https?:$/.test(u.protocol) || u.hostname === location.hostname || sent.has(a.href)) return;

@@ -1,7 +1,7 @@
-# PhishShield Chrome extension
+# ScamSentry Chrome extension
 
 Checks emails you open in Gmail and outlines risky links on other websites,
-using your local PhishShield server. Nothing is analysed inside the extension
+using your local ScamSentry server. Nothing is analysed inside the extension
 itself: it sends the message to the server you choose (by default
 `http://localhost:8000`, on your own computer) and shows the result.
 
@@ -13,7 +13,7 @@ shows exactly where to click, and confirms by itself once the extension is insta
 when a newer version is available).
 
 Browsers don't let a website install an extension by itself. One-click installs only come from the
-Chrome Web Store: after publishing there, set `PHISHSHIELD_EXTENSION_STORE_URL` to the store page and
+Chrome Web Store: after publishing there, set `SCAMSENTRY_EXTENSION_STORE_URL` to the store page and
 the app's button becomes **Add to Chrome**.
 
 ### By hand (unpacked)
@@ -23,7 +23,7 @@ the app's button becomes **Add to Chrome**.
    python -m src.pipeline.demo
    ```
 2. In Chrome, open `chrome://extensions`, switch on **Developer mode**, click **Load unpacked**, and pick this `extension/` folder.
-3. Click the PhishShield icon. It should say **Server ready**.
+3. Click the ScamSentry icon. It should say **Server ready**.
 4. Open Gmail and open an email. A banner appears above it within a second or two.
 
 ## What it does
@@ -40,7 +40,7 @@ the app's button becomes **Add to Chrome**.
 ## Privacy
 
 - **Local server (default):** messages and links go to `localhost` only.
-- **Any other server address:** Chrome asks you to allow it, and results show "This message was sent to the PhishShield server" when the server runs in hosted mode.
+- **Any other server address:** Chrome asks you to allow it, and results show "This message was sent to the ScamSentry server" when the server runs in hosted mode.
 - Link checking on ordinary websites sends that page's outgoing links to the server. *Automatic* only does this with a local server.
 - The extension stores only its settings. It doesn't keep messages or results; the background worker caches the last 50 results in memory to avoid re-checking the same email.
 
@@ -54,14 +54,14 @@ the app's button becomes **Add to Chrome**.
 | `content/ui.js` | Banner in a closed Shadow DOM. All API text inserted with `textContent`, never HTML |
 | `content/gmail.js` | Finds opened emails (Gmail selectors in one `SEL` object), extracts sender, subject, text and links (unwrapping `google.com/url?q=`), shows the banner |
 | `content/links.js` | Outlines risky outgoing links on other sites; checks an unscanned link when it's clicked |
-| `content/app-bridge.js` | On the PhishShield app's own pages only: marks the page with the installed version so **Get the extension** can confirm the install |
+| `content/app-bridge.js` | On the ScamSentry app's own pages only: marks the page with the installed version so **Get the extension** can confirm the install |
 | `popup/`, `options/` | Toolbar popup and settings page |
 
 Reply-To isn't visible in Gmail's page, so it isn't sent; the server's reply-to check only applies to `.eml` uploads.
 
 ## Test without installing
 
-Chrome extensions can't run in every browser, so the same scripts can run on test pages served by the PhishShield server:
+Chrome extensions can't run in every browser, so the same scripts can run on test pages served by the ScamSentry server:
 
 ```bash
 python -m src.pipeline.demo --dev

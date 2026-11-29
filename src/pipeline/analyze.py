@@ -34,7 +34,7 @@ _LONE_URL = re.compile(r"\s*(?:https?://|www\.)?[\w-]+(?:\.[\w-]+)+(?:[/?#]\S*)?
 
 def mode() -> str:
     """local: the server runs on the user's machine. hosted: messages are sent to a remote server."""
-    m = os.environ.get("PHISHSHIELD_MODE", "local").lower()
+    m = os.environ.get("SCAMSENTRY_MODE", "local").lower()
     return m if m in MODES else "local"
 
 

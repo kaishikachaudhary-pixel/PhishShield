@@ -1,4 +1,4 @@
-/* PhishShield background service worker: the only part of the extension that talks to the API.
+/* ScamSentry background service worker: the only part of the extension that talks to the API.
  *
  * Owner: Tushar. Content scripts on mail.google.com can't call the API themselves (Gmail's
  * origin would be blocked by CORS), so they send {type: "analyze" | "links" | "health"}

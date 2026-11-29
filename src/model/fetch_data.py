@@ -1,4 +1,4 @@
-"""Download the public datasets used to train and evaluate the PhishShield models.
+"""Download the public datasets used to train and evaluate the ScamSentry models.
 
 Owner: Kaishika. Every file lands in its own folder under data/raw/ (not in git)
 and is recorded in data/raw/SOURCES.json with its URL, size, SHA-256 and

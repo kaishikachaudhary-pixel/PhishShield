@@ -104,9 +104,9 @@ def test_sanitized_is_a_copy_and_hides_personal_data():
 
 
 def test_mode_follows_env(monkeypatch):
-    monkeypatch.setenv("PHISHSHIELD_MODE", "hosted")
+    monkeypatch.setenv("SCAMSENTRY_MODE", "hosted")
     assert post(text="hello").json()["mode"] == "hosted"
-    monkeypatch.setenv("PHISHSHIELD_MODE", "nonsense")
+    monkeypatch.setenv("SCAMSENTRY_MODE", "nonsense")
     assert post(text="hello").json()["mode"] == "local"
 
 

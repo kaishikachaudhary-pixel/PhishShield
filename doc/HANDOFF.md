@@ -10,13 +10,13 @@ acceptance test themselves, then posts "baton taken" in the team chat.
 **From:** Shreya · **To:** Armaan
 
 ### What works
-- The project is cleaned and renamed to PhishShield, with fresh git history. PrivacyLens's PII model, canary test, KYC sample PDFs and old Flask server are removed.
+- The project is cleaned and renamed to ScamSentry, with fresh git history. PrivacyLens's PII model, canary test, KYC sample PDFs and old Flask server are removed.
 - `python -m src.pipeline.demo` serves the web app at http://localhost:8000; every page and `/api/health` return 200.
 - `POST /api/analyze` follows [API.md](API.md) **v1.1**:
   - evidence `tier` / `family` / `field` on every finding;
   - `contribution` per finding (they add up to `score`);
   - `coverage` per layer and overall `confidence`;
-  - `mode` (`local` / `hosted` from `PHISHSHIELD_MODE`);
+  - `mode` (`local` / `hosted` from `SCAMSENTRY_MODE`);
   - JavaScript-safe offsets `start_u16` / `end_u16`;
   - `analysis_id`.
 - A layer that didn't run shows up in `coverage` and gives `confidence: low`. The explanation then says to treat the result with caution. Missing checks never produce a confident "safe".
@@ -67,8 +67,8 @@ Reuse `URL_RX`, `EMAIL_RX`, `PHONE_RX`, `OTP_RX` from `src/detection/main.py`.
 ### Known gaps / notes
 - `sanitize()` also redacts URLs. When the LLM explanation is added, pass registered domains from the findings separately (no paths or query strings).
 - `src/detection/ensemble.py` is old PrivacyLens code with hard-coded model paths. Nothing imports it. Delete it if it gets in the way.
-- The web pages are still PrivacyLens's PII demo, rebranded. The PhishShield result screen is Shreya's side task in P2. It must follow the client rules in API.md: highlights only from findings, text inserted as text, grey "limited checks" state.
-- `render.yaml` sets `PHISHSHIELD_MODE=hosted`. `requirements-demo.txt` still needs the model libraries before a hosted deploy (P5).
+- The web pages are still PrivacyLens's PII demo, rebranded. The ScamSentry result screen is Shreya's side task in P2. It must follow the client rules in API.md: highlights only from findings, text inserted as text, grey "limited checks" state.
+- `render.yaml` sets `SCAMSENTRY_MODE=hosted`. `requirements-demo.txt` still needs the model libraries before a hosted deploy (P5).
 - The old PrivacyLens git history is in `../PrivacyLens-git-backup`, outside this repo, because it contains 2.3 GB of model files.
 
 ---
@@ -255,7 +255,7 @@ The full table, the comparison with the old 35/30/35 formula and the caveats are
 - **Reply-To:** Gmail doesn't show it in the page, so the extension can't send it. That check only works for `.eml` uploads (P5).
 - **Feedback buttons:** not built (Could Have).
 - **Hosted use:** the API's CORS allows any `chrome-extension://` origin. For a hosted deploy, consider pinning the published extension ID.
-- **Web app:** the main web page is still the PrivacyLens demo. The PhishShield result screen is part of P5. The popup's result card (`popup/`) and `shared/verdict.js` can be reused for it.
+- **Web app:** the main web page is still the PrivacyLens demo. The ScamSentry result screen is part of P5. The popup's result card (`popup/`) and `shared/verdict.js` can be reused for it.
 
 ---
 
@@ -284,11 +284,11 @@ The full table, the comparison with the old 35/30/35 formula and the caveats are
   - `.eml`: From / Reply-To / Subject are read, so the Reply-To check now works. HTML becomes text with scripts and hidden text dropped; link text vs real link is kept; attachments are listed, never opened.
   - PDF and `.txt` are supported too.
   - Clear 415 / 413 / 400 errors.
-- **Local vs hosted** (`PHISHSHIELD_MODE`):
+- **Local vs hosted** (`SCAMSENTRY_MODE`):
   - hosted shows a disclosure on every page and uses template explanations;
   - nothing is stored or logged in either mode (tested);
   - `render.yaml` + `requirements-demo.txt` were checked in a **clean venv**: no torch, about 238 MB RAM, identical model scores;
-  - `PHISHSHIELD_EXTENSION_IDS` can lock the API to the published extension.
+  - `SCAMSENTRY_EXTENSION_IDS` can lock the API to the published extension.
 - **Removed:** the PrivacyLens features outside scope (document Q&A, `/api/rag*`, `/api/document`, `/api/pipeline`, the ask/training pages, old PII training and benchmark code). Old page URLs redirect.
 - **Tests:**
   - **133 Python tests**, including the full fallback matrix: rules only, each model missing, Groq down or erroring, bad AI answers, empty / oversized / malformed input, HTML email, unsupported and broken files, no message text in logs, removed endpoints;

@@ -192,7 +192,7 @@ function render(result, text) {
       h("b", { text: String(result.score) }), h("span", { class: "word", text: BADGE_WORDS[p.tone] || "Report" })),
     h("h2", null, h("span", { text: p.title.replace(/ · \d+\/100$/, "") }), p.subtitle),
     h("div", { class: "meta", text: "Report · confidence " + result.confidence + " · checked in " + Math.round(result.latency_ms) + " ms " +
-      (result.mode === "hosted" ? "on the PhishShield server" : "on this computer") }),
+      (result.mode === "hosted" ? "on the ScamSentry server" : "on this computer") }),
     h("div", { class: "checks" }, Object.entries(result.coverage).map(([k, v]) =>
       h("span", { class: "chip " + (v === "ran" ? "ok" : v === "failed" ? "bad" : "off"), title: v,
                   text: (CHECK_NAMES[k] || k) + (v === "ran" ? "" : " · " + v) })))));

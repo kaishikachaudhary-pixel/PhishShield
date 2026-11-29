@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PhishShield · Concept 44 · Mint Chat</title>
+<title>ScamSentry · Concept 44 · Mint Chat</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap">
 <style>
 /* Concept 44, Mint Chat. A conversation: the message you received appears as an incoming bubble,
-   and PhishShield answers in its own bubbles (verdict, reasons, advice), the way you'd ask a friend
+   and ScamSentry answers in its own bubbles (verdict, reasons, advice), the way you'd ask a friend
    "is this real?". Lexend, designed for easy reading, throughout. */
 :root { --ink: #0b2b26; --g2: #163832; --g3: #235347; --sage: #8eb69b; --mint: #daf1de; --paper: #eaf6ec; --card: #f6fbf6; --line: #c4dcc9; --muted: #4f6b5f; --hot: #c8553a; --hot-bg: #f6c9b8; --hot-lt: #fbe4dc;
         --font: "Lexend", "Segoe UI", sans-serif; }
@@ -44,15 +44,15 @@ body[data-state="safe"] .only-phish { display: none; } body[data-state="phishing
 </style>
 </head>
 <body data-state="phishing">
-<div class="top"><div class="bar"><div class="brand">PhishShield</div><nav><a class="on">Check</a><a>Results</a><a>How it works</a><a>Extension</a></nav></div></div>
+<div class="top"><div class="bar"><div class="brand">ScamSentry</div><nav><a class="on">Check</a><a>Results</a><a>How it works</a><a>Extension</a></nav></div></div>
 <div class="wrap">
   <h1>Got a message? Ask about it.</h1>
-  <p class="sub">Paste it below like you'd forward it to a friend. PhishShield answers right here, on this computer.</p>
+  <p class="sub">Paste it below like you'd forward it to a friend. ScamSentry answers right here, on this computer.</p>
   <p class="day">Today · checked in 23 ms</p>
   <div class="in"><p class="who">You received</p>
     <div class="bubble only-phish"><mark>URGENT</mark>: <mark>Dear customer</mark>, your SBI <mark>KYC is pending</mark> and your <mark>account will be blocked</mark> today. <mark>Verify at http://sbi-kyc.xyz/login</mark></div>
     <div class="bubble only-safe">123456 is your OTP for txn of Rs 500 at Amazon. Valid 5 mins. Do not share it with anyone -HDFC Bank</div></div>
-  <div class="out"><p class="who">PhishShield</p>
+  <div class="out"><p class="who">ScamSentry</p>
     <div class="bubble v"><b><span class="only-phish">100</span><span class="only-safe">0</span></b>
       <div><h2 class="only-phish">This is phishing.</h2><h2 class="only-safe">This looks genuine.</h2><p>Confidence high · 4 of 4 checks</p></div></div>
     <div class="bubble only-phish">Here's why:

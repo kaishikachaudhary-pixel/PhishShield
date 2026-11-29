@@ -1,4 +1,4 @@
-/* PhishShield for Gmail: checks each opened email and shows a banner above it.
+/* ScamSentry for Gmail: checks each opened email and shows a banner above it.
  *
  * Owner: Tushar. Gmail is a single-page app that swaps messages without reloading,
  * so a MutationObserver looks for message bodies we haven't checked yet.
@@ -17,7 +17,7 @@
   };
   const MAX_TEXT = 20000;
   const MAX_LINKS = 200;
-  const DONE = "phishshieldChecked";
+  const DONE = "scamsentryChecked";
 
   function unwrapGoogle(href) {
     try {

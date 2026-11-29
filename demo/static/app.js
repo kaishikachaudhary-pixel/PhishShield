@@ -1,4 +1,4 @@
-/* Shared by every PhishShield page: header, server status and small DOM helpers.
+/* Shared by every ScamSentry page: header, server status and small DOM helpers.
    All text from the API is inserted with textContent, never as HTML. */
 "use strict";
 
@@ -37,7 +37,7 @@ function renderHeader() {
   const here = location.pathname.replace(/\/$/, "") || "/";
   const status = h("div", { class: "status", id: "status", "aria-live": "polite" }, h("span", { class: "chip", text: "Connecting…" }));
   document.getElementById("top").replaceChildren(h("div", { class: "wrap" },
-    h("a", { class: "brand", href: "/" }, h("i", { "aria-hidden": "true" }), h("b", { text: "PhishShield" })),
+    h("a", { class: "brand", href: "/" }, h("i", { "aria-hidden": "true" }), h("b", { text: "ScamSentry" })),
     h("nav", { "aria-label": "Pages" }, PAGES.map(([href, name]) =>
       h("a", { href, "aria-current": href === here ? "page" : null, text: name }))),
     status));

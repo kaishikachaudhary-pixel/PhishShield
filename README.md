@@ -1,9 +1,9 @@
-# PhishShield
+# ScamSentry
 
 **DCGC Hack Sprint · Team PowerRangers · Phishing and scam detection**
 
 **India's private, explainable scam detector.**
-PhishShield checks SMS, emails, links, screenshots and UPI QR codes on your own
+ScamSentry checks SMS, emails, links, screenshots and UPI QR codes on your own
 computer, and shows exactly why. Every result has a 0–100 score, a verdict, the
 words and links that raised it, a numbered reason for each point, and what to do next.
 
@@ -11,7 +11,7 @@ words and links that raised it, a numbered reason for each point, and what to do
 
 | In Gmail (extension) | A genuine bank email | Risky links on any website |
 |---|---|---|
-| ![Red PhishShield banner above a fake SBI email](doc/screenshots/gmail-banner.png) | ![Green banner above a real HDFC statement email](doc/screenshots/gmail-safe.png) | ![Risky links outlined in red on a web page](doc/screenshots/link-outlines.png) |
+| ![Red ScamSentry banner above a fake SBI email](doc/screenshots/gmail-banner.png) | ![Green banner above a real HDFC statement email](doc/screenshots/gmail-safe.png) | ![Risky links outlined in red on a web page](doc/screenshots/link-outlines.png) |
 
 *The Gmail screenshots are from the extension running on a Gmail test page (`--dev` mode); see [extension/README.md](extension/README.md).*
 
@@ -103,7 +103,7 @@ Held-out test data, never used for training or tuning. Every number comes from `
 
 We chose fewer false alarms over catching every last scam: a plain weighted formula catches more SMS but flags 198 of the 3,630 ordinary messages. The full comparison, data sources, limitations and disclosures are in the **[model card](doc/MODEL_CARD.md)**.
 
-## Why PhishShield stands out
+## Why ScamSentry stands out
 
 - ✓ **It shows its evidence.** Every point of the score has a reason you can read; a model alone can never call something phishing.
 - ✓ **It stays on your device.** OCR and models run locally: bank OTPs never leave your computer.
@@ -121,7 +121,7 @@ python -m src.pipeline.demo            # http://localhost:8000
 - **Check a message:** paste a message, fill in an email, check a link, or upload a screenshot, QR code, saved email (`.eml`), PDF or text file. Sample emails are in [demo/samples](demo/samples). Samples also open directly, e.g. `/?sample=sbi-kyc-sms`.
 - **Results:** every measured number, read from `data/eval.json`.
 - **How it works:** the checks and the privacy facts for the current mode.
-- **Plain-words AI explanations** (optional): get a free API key at [console.groq.com/keys](https://console.groq.com/keys) and put `GROQ_API_KEY=your-key` in a `.env` file in the repo root. The AI only sees a redacted copy. Without a key, a summary built from the findings is shown. Change the model with `PHISHSHIELD_LLM_MODEL`.
+- **Plain-words AI explanations** (optional): get a free API key at [console.groq.com/keys](https://console.groq.com/keys) and put `GROQ_API_KEY=your-key` in a `.env` file in the repo root. The AI only sees a redacted copy. Without a key, a summary built from the findings is shown. Change the model with `SCAMSENTRY_LLM_MODEL`.
 - **Chrome extension:** open **Get the extension** in the app (http://localhost:8000/extension). It downloads the extension, walks through the steps and confirms once it's installed. Details in [extension/README.md](extension/README.md).
 
 The trained models are in the repo (about 4 MB), so nothing needs training. To rebuild everything from public data:
@@ -145,16 +145,16 @@ node --test extension/test/*.test.js    # extension result logic
 
 ## Privacy
 
-| | Local (default) | Hosted demo (`PHISHSHIELD_MODE=hosted`) |
+| | Local (default) | Hosted demo (`SCAMSENTRY_MODE=hosted`) |
 |---|---|---|
-| Where messages are checked | This computer | The PhishShield server, and every page says so |
-| OCR, QR decoding and models | This computer | The PhishShield server |
+| Where messages are checked | This computer | The ScamSentry server, and every page says so |
+| OCR, QR decoding and models | This computer | The ScamSentry server |
 | AI explanation | Redacted copy only (if `GROQ_API_KEY` is set) | Redacted copy only (if `GROQ_API_KEY` is set) |
 | Stored or logged | Nothing (tested) | Nothing (tested) |
 
 Links are only read, never opened. Attachments are listed, never opened.
 
-**Hosted deploy:** [render.yaml](render.yaml) deploys the hosted mode (Render: **New → Blueprint** → this repo). Set `GROQ_API_KEY` in the Render dashboard for AI explanations, and `PHISHSHIELD_EXTENSION_IDS` to lock the API to your published extension.
+**Hosted deploy:** [render.yaml](render.yaml) deploys the hosted mode (Render: **New → Blueprint** → this repo). Set `GROQ_API_KEY` in the Render dashboard for AI explanations, and `SCAMSENTRY_EXTENSION_IDS` to lock the API to your published extension.
 
 ## Project layout
 

@@ -5,9 +5,9 @@ first use, and if its file is missing or fails to load, status() says why and
 the engine reports that layer as "unavailable" instead of guessing.
 
 Env:
-    PHISHSHIELD_MODELS=0       disable both models
-    PHISHSHIELD_URL_MODEL=0    disable the URL model only
-    PHISHSHIELD_TEXT_MODEL=0   disable the text model only
+    SCAMSENTRY_MODELS=0       disable both models
+    SCAMSENTRY_URL_MODEL=0    disable the URL model only
+    SCAMSENTRY_TEXT_MODEL=0   disable the text model only
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ logger = logging.getLogger(__name__)
 
 MODELS = Path(__file__).resolve().parents[2] / "models"
 FILES = {"url": MODELS / "url_model.joblib", "text": MODELS / "text_model.joblib"}
-ENV = {"url": "PHISHSHIELD_URL_MODEL", "text": "PHISHSHIELD_TEXT_MODEL"}
+ENV = {"url": "SCAMSENTRY_URL_MODEL", "text": "SCAMSENTRY_TEXT_MODEL"}
 
 _lock = threading.Lock()
 _loaded: Dict[str, object] = {}
@@ -32,12 +32,12 @@ _status: Dict[str, dict] = {k: {"state": "unloaded", "detail": "", "version": No
 
 
 def _enabled(kind: str) -> bool:
-    return os.environ.get("PHISHSHIELD_MODELS", "1") != "0" and os.environ.get(ENV[kind], "1") != "0"
+    return os.environ.get("SCAMSENTRY_MODELS", "1") != "0" and os.environ.get(ENV[kind], "1") != "0"
 
 
 def _load(kind: str) -> None:
     if not _enabled(kind):
-        _status[kind] = {"state": "disabled", "detail": f"{ENV[kind]}=0 or PHISHSHIELD_MODELS=0", "version": None}
+        _status[kind] = {"state": "disabled", "detail": f"{ENV[kind]}=0 or SCAMSENTRY_MODELS=0", "version": None}
         return
     path = FILES[kind]
     if not path.exists():

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How PhishShield works</title>
+<title>How ScamSentry works</title>
 <link rel="icon" href="/static/favicon.png">
 <link rel="stylesheet" href="/static/app.css">
 </head>
@@ -82,7 +82,7 @@
 <script>
   loadHealth().then((s) => {
     document.getElementById("where").textContent = !s ? "Server not reachable" : s.mode === "hosted"
-      ? "On the PhishShield demo server: messages you check are sent over the internet to it."
+      ? "On the ScamSentry demo server: messages you check are sent over the internet to it."
       : "On this computer. Messages don't leave it.";
     document.getElementById("ai").textContent = !s ? "–" : s.explainer.available
       ? "An AI model on Groq (" + s.explainer.model + ") sees the findings and a copy of the message with personal data removed." : "Plain summaries only (" + s.explainer.detail + ").";

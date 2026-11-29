@@ -1,4 +1,4 @@
-# PhishShield project progress
+# ScamSentry project progress
 
 **Updated:** 2026-10-31, after Phase 6 materials were completed (code at tag `v1.0`).
 

@@ -1,4 +1,4 @@
-"""PhishShield evaluation: every number shown to the judges comes from this script.
+"""ScamSentry evaluation: every number shown to the judges comes from this script.
 
 Owner: Kaishika.
 

@@ -12,8 +12,8 @@ const SETS = [
   ["curated", "Indian messages", "hand-written, synthetic"],
 ];
 const LAYERS = [
-  ["system_flagged", "PhishShield (suspicious or phishing)"],
-  ["system_phishing", "PhishShield (phishing only)"],
+  ["system_flagged", "ScamSentry (suspicious or phishing)"],
+  ["system_phishing", "ScamSentry (phishing only)"],
   ["rules_only", "Rules alone"],
   ["url_model", "URL model alone"],
   ["text_model", "Text model alone"],
@@ -63,7 +63,7 @@ function render(d) {
     out.push(h("section", { class: "card" }, h("h2", { text: "Hand-written Indian messages, by type" }),
       h("p", { class: "muted small", text: "Synthetic examples written by the team. They show behaviour on Indian formats; they aren't an accuracy claim." }),
       h("div", { class: "tablewrap" }, h("table", null,
-        h("thead", null, h("tr", null, h("th", { text: "Type" }), h("th", { text: "Truth" }), h("th", { class: "num", text: "n" }), h("th", { text: "PhishShield said" }))),
+        h("thead", null, h("tr", null, h("th", { text: "Type" }), h("th", { text: "Truth" }), h("th", { class: "num", text: "n" }), h("th", { text: "ScamSentry said" }))),
         h("tbody", null, Object.entries(d.curated_by_group).map(([g, v]) => h("tr", null,
           h("td", { text: g.replace(/_/g, " ") }), h("td", { text: v.label ? "scam" : "legitimate" }), h("td", { class: "num", text: v.n }),
           h("td", { text: Object.entries(v.verdicts).map(([k, c]) => c + " " + k).join(", ") }))))))));

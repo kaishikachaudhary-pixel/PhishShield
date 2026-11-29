@@ -126,7 +126,7 @@ def test_unicode_hyphens_in_domains_are_checked_whole(monkeypatch, domain, sourc
 
 
 def test_hosted_mode_is_reported(monkeypatch):
-    monkeypatch.setenv("PHISHSHIELD_MODE", "hosted")
+    monkeypatch.setenv("SCAMSENTRY_MODE", "hosted")
     assert client.get("/api/health").json()["mode"] == "hosted"
 
 
@@ -208,6 +208,6 @@ def test_removed_privacylens_endpoints_are_gone():
 
 def test_extension_ids_can_be_pinned(monkeypatch):
     from src.pipeline import demo
-    monkeypatch.setenv("PHISHSHIELD_EXTENSION_IDS", "a" * 32)
+    monkeypatch.setenv("SCAMSENTRY_EXTENSION_IDS", "a" * 32)
     rx = demo._extension_origins()
     assert "aaaaaaaa" in rx and "[a-p]{32}" not in rx

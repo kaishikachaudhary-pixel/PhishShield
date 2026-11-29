@@ -1,4 +1,4 @@
-# PhishShield — PowerRangers · Graviton 2026
+# ScamSentry — PowerRangers · Graviton 2026
 # Phishing and scam detection: web app + Chrome extension
 
 # Runtime / core

@@ -8,11 +8,11 @@ import pytest
 @pytest.fixture(autouse=True)
 def _models_off(monkeypatch, request):
     if "models_on" not in request.fixturenames:
-        monkeypatch.setenv("PHISHSHIELD_MODELS", "0")
+        monkeypatch.setenv("SCAMSENTRY_MODELS", "0")
     # Never call Groq from tests, even if the developer has a key set.
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
 
 
 @pytest.fixture
 def models_on(monkeypatch):
-    monkeypatch.setenv("PHISHSHIELD_MODELS", "1")
+    monkeypatch.setenv("SCAMSENTRY_MODELS", "1")
